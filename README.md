@@ -19,5 +19,5 @@ python data_process.py --mode merge --dstdir /path/to/your/gid/subsets/ --remove
 ```shell
 python data_process.py --mode makepair --metafile /path/to/your/gid_filtered_subset.csv
 ```
-6. Modify the img_dir and metas_path in [config_coarse.yaml](condigs/config_coarse.yaml).
+6. Modify the img_dir and metas_path in [config_coarse.yaml](configs/config_coarse.yaml).
 
