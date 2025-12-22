@@ -1,6 +1,5 @@
 import os
 
-os.environ["CUDA_VISIBLE_DEVICES"] = '1,2'
 os.environ["TOKENIZERS_PARALLELISM"] = 'true'
 
 import argparse
@@ -291,3 +290,4 @@ if __name__ == '__main__':
 
     dataset = Dataset_GID_train(cfg)
     mp.spawn(main, args=(world_size, cfg, dataset), nprocs=world_size)
+
