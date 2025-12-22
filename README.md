@@ -32,4 +32,7 @@ dino_path: '/path/to/your/dino_vitbase16_pretrain.pth'
 ```
 
 ## Coarse-level training
-  Using [main_coarse.py](main_coarse.py) to perform text-supervised contrastive training, and the trained coarse-grained model is saved to checkpoint. We have provided a pre-trained coarse-grained model, [net_GID.pth], which was trained on the GID dataset.
+Using [main_coarse.py](main_coarse.py) to perform text-supervised contrastive training, and the trained coarse-grained model is saved to checkpoint. We have provided a pre-trained coarse-grained model, [net_GID.pth], which was trained on the GID dataset.
+
+## Fine-level inference
+Using [main_infer.py](main_infer.py) to perform fine-grained inference process. Users can input custom text vocabularies to execute the inference.
