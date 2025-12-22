@@ -36,3 +36,6 @@ Using [main_coarse.py](main_coarse.py) to perform text-supervised contrastive tr
 
 ## Fine-level inference
 Using [main_infer.py](main_infer.py) to perform fine-grained inference process. Users can input custom text vocabularies to execute the inference.
+
+## Acknowledgement
+We would like to acknowledge the contributions of public projects, such as [GroupViT](https://github.com/NVlabs/GroupViT), [ClearCLIP](https://github.com/mc-lan/ClearCLIP), [ProxyCLIP](https://github.com/mc-lan/ProxyCLIP), and [OVSegmentor](https://github.com/Jazzcharles/OVSegmentor) , whose code has been utilized in this repository.
