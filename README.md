@@ -21,3 +21,12 @@ python data_process.py --mode makepair --metafile /path/to/your/gid_filtered_sub
 ```
 6. Modify the img_dir and metas_path in [config_coarse.yaml](configs/config_coarse.yaml).
 
+## Prepare model
+1. Download DINO pretrained weights and specify the model path.
+```shell
+https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth
+```
+2. Change the configs[config_coarse.yaml](configs/config_coarse.yaml) by specifying the checkpoint path.
+```shell
+dino_path: '/path/to/your/dino_vitbase16_pretrain.pth'
+```
