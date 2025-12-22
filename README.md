@@ -30,3 +30,6 @@ https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretr
 ```shell
 dino_path: '/path/to/your/dino_vitbase16_pretrain.pth'
 ```
+
+## Coarse-level training
+  Based on the generated image-text dataset, the [main_coarse.py](main_coarse.py) is run for text-supervised contrastive training, and the trained coarse-grained model is saved to checkpoint. We have provided a pre-trained coarse-grained model, [net_GID.pth], which was trained on the GID dataset.
