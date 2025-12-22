@@ -19,7 +19,7 @@ TOP_CLASSES = []
 
 
 def extract_num(s):
-    parts = re.findall(r'(\D+)(\d+)', 'a' + s + '0')  # 确保首尾可匹配
+    parts = re.findall(r'(\D+)(\d+)', 'a' + s + '0') 
     return [int(p) if p.isdigit() else p for p in sum(parts, ())]
 
 
