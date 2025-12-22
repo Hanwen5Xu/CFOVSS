@@ -6,10 +6,18 @@ The preparation process of the dataset refers to [OVSegmentor](https://github.co
 
 1. Using [Janus](https://github.com/deepseek-ai/Janus), [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) or other MLLMS to generate textual descriptions for remote sensing images. We provide pre-generated textual descriptions of 20 words and 50 words in length, as given in [train_caption_20words.csv] and [train_caption_50words.csv].
 2. Using large language models such as DeepSeek, Gemini, and GPT to extract remote sensing object entities from the textual descriptions, as shown in [geo_entities.py](data_tools/geo_entities.py).
-3. Using [data_process.py](data_tools/data_process.py) to filter GID dataset using these entities. 
+3. Using [data_process.py](data_tools/data_process.py) to filter GID dataset using these entities. This will generate 8 sub-files in subset/ directory. 
 ```shell 
 cd data_tools
 python data_process.py --mode filter --srcdir /path/to/your/train_caption_20words.csv --processor 8
 ```
-
+4. Next, merge these sub-files into a single metafile (and optionally delete the sub-files by passing --remove_subfiles=True).
+```shell
+python data_process.py --mode merge --dstdir /path/to/your/gid/subsets/ --remove_subfiles True
+```
+5. Construct cross-image pairs based on the filtered data. The generated metafile is automatically saved to /path/to/your/gid_filtered_subset_pair.csv. This metafile can be used for training the model. We give the pre-generated gid_filtered_subset_pair.csv in [GID dataset].
+```shell
+python data_process.py --mode makepair --metafile /path/to/your/gid_filtered_subset.csv
+```
+6. Modify the img_dir and metas_path in [config_coarse.yaml](condigs/config_coarse.yaml).
 
